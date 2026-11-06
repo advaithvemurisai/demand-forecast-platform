@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Area, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, Tooltip, XAxis, YAxis } from 'recharts'
 import { getJson } from '../data/load'
 import type { ColumnarForecast, ForecastIndex, LevelForecast, Manifest, Summary } from '../data/types'
-import { Async, ChartBox, Question, Segmented, Select } from '../components/ui'
+import { Async, ChartBox, Loading, Question, Segmented, Select } from '../components/ui'
 import { useData } from '../components/data'
 import { axisProps, gridProps, SERIES, tooltipStyle } from '../lib/chart'
 import { LEVEL_LABELS, LEVELS, METHOD_LABELS, nodeLabel } from '../lib/format'
@@ -62,6 +62,9 @@ export default function Forecast() {
                 const prod = data.level?.production ?? data.items
                 if (!prod || !current) return <p className="muted">No forecast for this selection.</p>
                 const idx = prod.ids.indexOf(current)
+                // useData keeps the previous level's data while the new file loads, so `current` (from the new level)
+                // can be missing from `prod.ids` for a render. Wait for the matching data instead of indexing with -1.
+                if (idx < 0) return <Loading />
                 const rows: Row[] = []
                 if (data.level) {
                   const byDate = new Map<string, Row>()
