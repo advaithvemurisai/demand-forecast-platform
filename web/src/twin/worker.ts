@@ -9,7 +9,7 @@ export type WorkerOut =
   | { type: 'result'; id: number; result: TwinResult }
   | { type: 'error'; id: number; message: string }
 
-const PYODIDE_VERSION = '0.29.5'
+const PYODIDE_VERSION = '314.0.8'
 const INDEX_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`
 
 interface Pyodide {

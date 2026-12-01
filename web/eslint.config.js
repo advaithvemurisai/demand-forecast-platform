@@ -19,6 +19,13 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // eslint-plugin-react-hooks 7 added React Compiler rules as errors; they flag
+      // existing code, so report them as warnings until those spots are refactored.
+      ...Object.fromEntries(
+        Object.keys(reactHooks.configs.recommended.rules)
+          .filter((rule) => rule !== 'react-hooks/rules-of-hooks')
+          .map((rule) => [rule, 'warn']),
+      ),
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

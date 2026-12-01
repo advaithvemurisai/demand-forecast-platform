@@ -395,7 +395,7 @@ function Frontier({ rows, summary }: { rows: TwinFrontierRow[]; summary: Summary
           <CartesianGrid {...gridProps} vertical />
           <XAxis type="number" dataKey="inventory_value" name="Inventory" {...axisProps} tickFormatter={(v: number) => usd(v)} domain={['auto', 'auto']} label={{ value: 'Average inventory (at cost)', position: 'insideBottom', offset: -12, fill: 'var(--muted)', fontSize: 12 }} />
           <YAxis type="number" dataKey="total_cost" name="Cost" {...axisProps} width={60} tickFormatter={(v: number) => usd(v)} domain={['auto', 'auto']} label={{ value: 'Lost margin + holding (4 wk)', angle: -90, position: 'insideLeft', fill: 'var(--muted)', fontSize: 12 }} />
-          <Tooltip {...tooltipStyle} cursor={{ strokeDasharray: '3 3' }} formatter={(v: unknown, name: string) => (name === 'Inventory' || name === 'Cost' ? usd(Number(v)) : String(v))} labelFormatter={() => ''} />
+          <Tooltip {...tooltipStyle} cursor={{ strokeDasharray: '3 3' }} formatter={(v, name) => (name === 'Inventory' || name === 'Cost' ? usd(Number(v)) : String(v))} labelFormatter={() => ''} />
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 16 }} verticalAlign="bottom" />
           {categories.map((category) => (
             <Scatter key={category} name={category} data={grid.filter((r) => r.category === category)} fill={CATEGORY_COLORS[category]} line={{ stroke: CATEGORY_COLORS[category], strokeWidth: 1.6 }} isAnimationActive={false} />
